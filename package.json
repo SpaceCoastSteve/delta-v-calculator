@@ -1,0 +1,10 @@
+{
+  "name": "delta-v-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simple web app to calculate rocket delta-v using the Tsiolkovsky equation",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  }
+}

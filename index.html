@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delta-v calculator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Delta-v calculator</h1>
+      <p class="lede">
+        Ideal rocket delta-v from the Tsiolkovsky equation. Gravity losses,
+        drag, and steering are not included.
+      </p>
+      <p class="formula">Δv = ve · ln(m0 / mf)</p>
+
+      <form id="delta-v-form">
+        <label>
+          Wet mass m0
+          <input id="wet-mass" name="wet-mass" type="number" min="0" step="any" required />
+        </label>
+        <label>
+          Dry mass mf
+          <input id="dry-mass" name="dry-mass" type="number" min="0" step="any" required />
+        </label>
+
+        <fieldset>
+          <legend>Propulsion input</legend>
+          <div class="mode-options">
+            <label>
+              <input type="radio" name="propulsion-mode" value="ve" checked />
+              Exhaust velocity
+            </label>
+            <label>
+              <input type="radio" name="propulsion-mode" value="isp" />
+              Specific impulse
+            </label>
+          </div>
+        </fieldset>
+
+        <label id="exhaust-field">
+          Exhaust velocity ve (m/s)
+          <input id="exhaust-velocity" name="exhaust-velocity" type="number" min="0" step="any" />
+        </label>
+        <label id="isp-field" hidden>
+          Specific impulse Isp (s)
+          <input id="specific-impulse" name="specific-impulse" type="number" min="0" step="any" />
+        </label>
+
+        <p class="hint">Mass units cancel, so kilograms or tonnes both work if they match.</p>
+        <button type="submit">Calculate Δv</button>
+      </form>
+
+      <p id="result" class="result" hidden>
+        Delta-v: <strong data-delta-v></strong>
+      </p>
+      <p id="error" class="error" hidden></p>
+    </main>
+    <footer>
+      ve = Isp · g0, with g0 = 9.80665 m/s².
+    </footer>
+    <script src="js/tsiolkovsky.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

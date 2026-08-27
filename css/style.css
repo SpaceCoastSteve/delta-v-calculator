@@ -1,0 +1,120 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #151b30;
+  --border: #2a3354;
+  --text: #e8edf7;
+  --muted: #9aa6c3;
+  --accent: #7cb4ff;
+  --error: #ff8a8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at top, #1a2444 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.lede,
+.formula,
+.hint,
+footer {
+  color: var(--muted);
+}
+
+.formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+form,
+.result,
+.error {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input[type='number'] {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: #0d1324;
+  color: var(--text);
+  font: inherit;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.mode-options {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.mode-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+button {
+  justify-self: start;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #0b1020;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.result strong,
+.error {
+  color: var(--accent);
+}
+
+.error {
+  color: var(--error);
+}
+
+footer {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
